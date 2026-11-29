@@ -1,0 +1,43 @@
+CREATE DATABASE IF NOT EXISTS employee_db;
+USE employee_db;
+
+CREATE TABLE IF NOT EXISTS admins (
+    id       INT AUTO_INCREMENT PRIMARY KEY,
+    email    VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+INSERT IGNORE INTO admins (email, password) VALUES
+('jayavardhinijv@gmail.com', '12345');
+
+CREATE TABLE IF NOT EXISTS employees (
+    id         INT AUTO_INCREMENT PRIMARY KEY,
+    name       VARCHAR(255) NOT NULL,
+    email      VARCHAR(255) NOT NULL,
+    department VARCHAR(255) NOT NULL
+);
+
+INSERT IGNORE INTO employees (id, name, email, department) VALUES
+(1, 'Jaya', 'jayavardhinijv@gmail.com',       'HR'),
+(2, 'Gopi', 'jayavardhinigopalsamy@gmail.com', 'TESTER');
+
+CREATE TABLE IF NOT EXISTS tasks (
+    id     INT AUTO_INCREMENT PRIMARY KEY,
+    empId  INT          NOT NULL,
+    task   VARCHAR(255) NOT NULL,
+    status VARCHAR(50)  DEFAULT NULL,
+    FOREIGN KEY (empId) REFERENCES employees(id)
+);
+
+INSERT IGNORE INTO tasks (id, empId, task, status) VALUES
+(1, 1, 'Prompt engineering',  NULL),
+(2, 2, 'Prompt engineering',  NULL),
+(3, 2, 'context engineering', NULL);
+
+CREATE TABLE IF NOT EXISTS task_assign (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    task_id     INT NOT NULL,
+    employee_id INT NOT NULL,
+    FOREIGN KEY (task_id)     REFERENCES tasks(id),
+    FOREIGN KEY (employee_id) REFERENCES employees(id)
+);
